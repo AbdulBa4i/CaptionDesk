@@ -3,7 +3,7 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   base: './',
   plugins: [{
-    name: 'cueproof-content-policy',
+    name: 'captiondesk-content-policy',
     apply: 'build',
     transformIndexHtml: {
       order: 'pre',

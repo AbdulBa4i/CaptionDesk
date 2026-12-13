@@ -36,7 +36,7 @@ export class Handoff {
     this.archive.addEventListener('click', () => {
       const snapshot = this.previous()
       const review = this.current()
-      if (snapshot && review) download('cueproof.round-' + (review.round - 1) + '.json', snapshot, 'application/json')
+      if (snapshot && review) download('captiondesk.round-' + (review.round - 1) + '.json', snapshot, 'application/json')
     })
     get('restore-form').addEventListener('submit', async event => {
       event.preventDefault()
@@ -71,7 +71,7 @@ export class Handoff {
     const replacement = this.previous() ? 'the active review and the previous-round backup' : 'the active review'
     get('restore-explainer').textContent = review
       ? 'Opening a backup replaces ' + replacement + '. Download any rounds you want to keep first.'
-      : 'Open a Cueproof JSON backup to restore both tracks and their saved decisions.'
+      : 'Open a CaptionDesk JSON backup to restore both tracks and their saved decisions.'
     this.input.value = ''
     this.error.hidden = this.exportError.hidden = true
     this.dialog.showModal()
@@ -84,7 +84,7 @@ export class Handoff {
     this.exportError.hidden = true
     try {
       if (kind === 'csv') download(stem + '.handoff.csv', csvReport(review), 'text/csv;charset=utf-8')
-      else download(stem + '.cueproof.json', encodeReview(review), 'application/json')
+      else download(stem + '.captiondesk.json', encodeReview(review), 'application/json')
     } catch (error) {
       this.exportError.textContent = error instanceof Error ? error.message : 'Could not download the review.'
       this.exportError.hidden = false

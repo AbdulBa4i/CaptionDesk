@@ -1,7 +1,9 @@
 {
-  "name": "cueproof",
+  "name": "captiondesk",
   "version": "2.0.0",
   "private": true,
+  "description": "Compare SRT and WebVTT revisions and export timecoded feedback.",
+  "author": "Abdul Bari Siddiqia (local adaptation)",
   "type": "module",
   "engines": {
     "node": ">=24"

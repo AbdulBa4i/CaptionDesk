@@ -60,12 +60,12 @@ test('imports real tracks, plays selected audio, saves, exports and restores', a
   await upload.getByRole('button', { name: 'Clear active review' }).click()
   await expect(start).toBeVisible()
   await page.getByRole('button', { name: 'Restore a saved review' }).click()
-  await page.getByLabel('Cueproof JSON backup').setInputFiles({
+  await page.getByLabel('CaptionDesk JSON backup').setInputFiles({
     name: 'broken.json', mimeType: 'application/json', buffer: Buffer.from('{}'),
   })
   await page.getByRole('button', { name: 'Open backup' }).click()
-  await expect(page.getByRole('alert')).toContainText('not a supported Cueproof review backup')
-  await page.getByLabel('Cueproof JSON backup').setInputFiles(backupFile)
+  await expect(page.getByRole('alert')).toContainText('not a supported CaptionDesk review backup')
+  await page.getByLabel('CaptionDesk JSON backup').setInputFiles(backupFile)
   await page.getByRole('button', { name: 'Open backup' }).click()
   await expect(page.locator('#count-changes')).toHaveText('1')
   expect(errors).toEqual([])

@@ -5,15 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Compare caption revisions, review what changed, and hand off timecoded notes. Your files stay in your browser.">
     <meta name="theme-color" content="#f6f5ef">
-    <link rel="icon" href="/cueproof.svg" type="image/svg+xml">
-    <title>Cueproof · Caption revision desk</title>
+    <link rel="icon" href="/captiondesk.svg" type="image/svg+xml">
+    <meta name="author" content="Abdul Bari Siddiqia (local edition)">
+    <title>CaptionDesk | Subtitle Review by Abdul Bari Siddiqia</title>
   </head>
   <body>
     <a class="skip" href="#main">Skip to workspace</a>
     <header class="bar">
       <div class="bar-inner">
-        <div class="brand"><img src="/cueproof.svg" alt="" width="34" height="34"><span>Cueproof<span class="brand-dot">.</span></span></div>
-        <span class="bar-divider"></span><span class="bar-caption">Caption revision desk</span>
+        <div class="brand"><img src="/captiondesk.svg" alt="" width="34" height="34"><span>CaptionDesk<span class="brand-dot">.</span></span></div>
+        <span class="bar-divider"></span><span class="bar-caption">Subtitle review</span>
         <span class="local" title="Files stay in this browser"><span aria-hidden="true"></span> <span>Local<span class="local-long"> workspace</span></span></span>
         <button id="new-review" class="button quiet" type="button" hidden>New review</button>
       </div>
@@ -129,8 +130,8 @@
         </div>
       </section>
       <footer class="footer">
-        <span>CUEPROOF 2.0 / CAPTION REVISION DESK</span>
-        <span>Files stay in this browser <span aria-hidden="true">·</span> <a href="https://github.com/ZephyrusZorro/cueproof">Source &amp; guide</a></span>
+        <span>CaptionDesk · Adapted by Abdul Bari Siddiqia</span>
+        <span>Files stay in this browser <span aria-hidden="true">·</span> <a href="https://github.com/AbdulBa4i">Abdul on GitHub</a></span>
       </footer>
     </main>
     <dialog id="import-dialog" aria-labelledby="import-title">
@@ -191,7 +192,7 @@
         <h3>Restore from backup</h3>
         <p id="restore-explainer"></p>
         <form id="restore-form">
-          <label for="restore-backup" class="sr-only">Cueproof JSON backup</label>
+          <label for="restore-backup" class="sr-only">CaptionDesk JSON backup</label>
           <input id="restore-backup" type="file" accept=".json,application/json" required>
           <button id="open-backup" type="submit" class="button quiet">Open backup</button>
           <p id="handoff-error" class="form-error" role="alert" hidden></p>

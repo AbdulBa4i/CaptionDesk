@@ -16,11 +16,11 @@ export class ReviewStore {
 
   static open(factory: IDBFactory = indexedDB): Promise<ReviewStore> {
     return new Promise((resolve, reject) => {
-      const request = factory.open('cueproof', 1)
+      const request = factory.open('captiondesk', 1)
       request.onupgradeneeded = () => request.result.createObjectStore('review')
       request.onsuccess = () => resolve(new ReviewStore(request.result))
       request.onerror = () => reject(request.error)
-      request.onblocked = () => reject(new Error('Close other Cueproof tabs to enable local saving.'))
+      request.onblocked = () => reject(new Error('Close other CaptionDesk tabs to enable local saving.'))
     })
   }
 

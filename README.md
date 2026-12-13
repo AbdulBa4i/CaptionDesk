@@ -1,10 +1,12 @@
-# Cueproof 2.0
+# CaptionDesk | Subtitle comparison and review
+
+Local edition by [Abdul Bari Siddiqia](https://github.com/AbdulBa4i).
 
 A browser-based caption revision desk for video editors, accessibility reviewers, and small media teams. Compare a reference SRT or WebVTT track with a revision, check the relevant moments, and send back a timecoded review.
 
-[Open Cueproof](https://zephyruszorro.github.io/cueproof/) · [Research](docs/research.md) · [Product design](docs/design.md) · [Version 2 design](docs/v2-plan.md) · [Verification](docs/verification.md)
+[Open local app](http://127.0.0.1:4178/) · [Research](docs/research.md) · [Product design](docs/design.md) · [Version 2 design](docs/v2-plan.md) · [Verification](docs/verification.md)
 
-![Cueproof reviewing a restored sound cue in a synthetic caption revision](docs/screenshots/review.png)
+Run `npm run build` followed by `npm run preview -- --port 4178` to start the local app.
 
 ## First review
 
@@ -23,7 +25,7 @@ A browser-based caption revision desk for video editors, accessibility reviewers
 
 To try it without files, open the sample, flag the removed `[Air conditioner humming]` cue, then choose **Check next revision → Use sample return → Start next round**.
 
-Cueproof keeps one active review and one previous round per browser origin. Save backups to keep older rounds or to move work between browsers. V1 backups open as round one. A JSON backup includes both caption tracks, request evidence, and saved notes. Attached media stays in the current tab and is excluded from exports. **New review → Clear this workspace** clears both saved rounds.
+CaptionDesk keeps one active review and one previous round per browser origin. Save backups to keep older rounds or to move work between browsers. V1 backups open as round one. A JSON backup includes both caption tracks, request evidence, and saved notes. Attached media stays in the current tab and is excluded from exports. **New review → Clear this workspace** clears both saved rounds.
 
 ## Run locally
 
@@ -55,3 +57,7 @@ MIT application code. Vite and TypeScript build the static frontend. [jsdiff](ht
 - Support manual pairing and split/merge overrides for heavily reworked tracks.
 - Retain a longer review history with an explicit workspace size limit.
 - Run a pilot with a school or community media team to measure missed requests and review time.
+
+## Source
+
+Adapted from [Cueproof](https://github.com/ZephyrusZorro/cueproof) under the [MIT license](LICENSE).

@@ -143,7 +143,7 @@ test('advances a v1 backup and plays around the original time of an unlinked req
     decisions: { '1:0': { status: 'changes', note: 'Restore the alarm.' } },
   }
   await page.getByRole('button', { name: 'Restore a saved review' }).click()
-  await page.getByLabel('Cueproof JSON backup').setInputFiles({
+  await page.getByLabel('CaptionDesk JSON backup').setInputFiles({
     name: 'legacy.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(legacy)),
   })
   await page.getByRole('button', { name: 'Open backup' }).click()

@@ -139,7 +139,7 @@ export function decodeReview(raw: string): Review {
     throw new Error('This review backup is not valid JSON.')
   }
   if (!record(data) || (data.version !== 1 && data.version !== 2) || typeof data.example !== 'boolean' || !record(data.decisions)) {
-    throw new Error('This is not a supported Cueproof review backup.')
+    throw new Error('This is not a supported CaptionDesk review backup.')
   }
   const reference = parseTrack(input(data.reference))
   const revision = parseTrack(input(data.revision))
