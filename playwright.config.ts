@@ -6,7 +6,7 @@ export default defineConfig({
   timeout: 25_000,
   use: {
     baseURL: 'http://127.0.0.1:4188',
-    channel: process.env.CUEPROOF_BROWSER_CHANNEL || undefined,
+    channel: process.env.CAPTIONDESK_BROWSER_CHANNEL || undefined,
     trace: 'retain-on-failure',
   },
   webServer: {

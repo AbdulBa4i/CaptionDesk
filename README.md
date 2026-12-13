@@ -1,63 +1,57 @@
-# CaptionDesk | Subtitle comparison and review
+# CaptionDesk
 
-Local edition by [Abdul Bari Siddiqia](https://github.com/AbdulBa4i).
+Compare two versions of an SRT or WebVTT subtitle track, check edits against the video, and send the editor timecoded feedback. When the next version arrives, CaptionDesk brings back unresolved requests so you can verify each fix.
 
-A browser-based caption revision desk for video editors, accessibility reviewers, and small media teams. Compare a reference SRT or WebVTT track with a revision, check the relevant moments, and send back a timecoded review.
+![CaptionDesk highlights a change from eight to nine alongside a 240 ms timing shift](docs/screenshots/captiondesk.png)
 
-[Open local app](http://127.0.0.1:4178/) · [Research](docs/research.md) · [Product design](docs/design.md) · [Version 2 design](docs/v2-plan.md) · [Verification](docs/verification.md)
+## Try a review
 
-Run `npm run build` followed by `npm run preview -- --port 4178` to start the local app.
+Choose **Open sample** to explore two caption tracks without supplying your own files.
 
-## First review
+1. Select the first change. The opening time changed from *eight* to *nine*, and the caption moved 240 milliseconds. With your own tracks, use **Attach media** and **Play cue** to check what the speaker said.
+2. Select the removed `[Air conditioner humming]` cue. Choose **Needs changes**, add a note asking the editor to restore the sound description, and save your decision.
+3. Choose **Check next revision**, then **Use sample return** and **Start next round**. Open **Show follow-ups** and check the restored cue before marking the request resolved.
+4. Use **Review handoff** to export a CSV for the editor or a JSON backup to resume later.
 
-1. Choose **Open sample**, or select a reference track and revised track for the same video and choose **Compare tracks**.
-2. Open a row in **Change queue**. Check wording, timing, split/merge boundaries, settings, and readability advisories. Use **All cues** to inspect rows without changes.
-3. Optionally **Attach media**. Switch the caption preview between the reference and revision, then use **Play cue** to listen with a little context.
-4. Choose **Accepted** or **Needs changes**, add a note if useful, and **Save decision**. Use **Next unreviewed** to continue.
-5. Open **Review handoff** and download a CSV for the editor or a JSON backup to keep working elsewhere.
+## How comparisons work
 
-## When the editor sends another file
+CaptionDesk matches cues in sequence using timing and normalized text. It highlights word changes, estimates timing shifts and suggests matches when a cue splits into two or two cues merge. A heavily rewritten or reordered caption may appear as a removal and an addition. Check the source lines and playback before accepting a match.
 
-1. Choose **Check next revision** and open the returned caption track for the same video and language.
-2. Open **Show follow-ups**. Each request shows its original note, original evidence, and the cues the matcher found in the newest track. Requests also appear when the linked cues stayed unchanged or the match is uncertain.
-3. Check the evidence against the media. Choose **Verified resolved** or **Still needs changes** and save your decision. Outstanding requests carry into the next round.
-4. Download the current handoff or the previous-round backup from **Review handoff**.
+The inspector flags potential problems with reading speed, line length, duration and overlapping cues. Reviewers still decide whether the subtitles accurately convey speech, speaker identity and meaningful sounds.
 
-To try it without files, open the sample, flag the removed `[Air conditioner humming]` cue, then choose **Check next revision → Use sample return → Start next round**.
+## Files and privacy
 
-CaptionDesk keeps one active review and one previous round per browser origin. Save backups to keep older rounds or to move work between browsers. V1 backups open as round one. A JSON backup includes both caption tracks, request evidence, and saved notes. Attached media stays in the current tab and is excluded from exports. **New review → Clear this workspace** clears both saved rounds.
+- Use UTF-8 SRT or WebVTT files with cues ordered by start time. Each track supports up to 2 MiB and 2,500 cues, with a limit of 8,000 UTF-16 code units per cue.
+- The browser processes captions and media locally. IndexedDB keeps the current review and one previous round for the site. Attached media stays in the tab and is excluded from exports.
+- A JSON backup includes both caption tracks, evidence and notes. Save a backup before clearing browser storage or switching devices. For sensitive material, run the app locally on a dedicated port to isolate storage from other sites on the same domain.
 
 ## Run locally
 
-Use Node.js 24 or newer and npm. From this repository:
+Use Node.js 24 or newer and npm.
 
 ```sh
+git clone https://github.com/AbdulBa4i/CaptionDesk.git
+cd CaptionDesk
 npm ci
 npm run build
-npm run preview -- --port 4187 --strictPort
+npm run preview -- --port 4178 --strictPort
 ```
 
-Open [http://127.0.0.1:4187/](http://127.0.0.1:4187/). No account, environment variables, server database, or media service is required. For development, run `npm run dev`. To host it elsewhere, serve the contents of `dist/` on a static HTTPS host. The GitHub Actions workflow tests the release before publishing it to Pages.
+Open [CaptionDesk locally](http://127.0.0.1:4178/). For development, use `npm run dev`.
 
-## How it works
+## Testing
 
-- **Input.** UTF-8 SRT and WebVTT, with an optional BOM. Each track is limited to 2 MiB, 2,500 cues, and 8,000 code units per cue. Cue starts must be ordered. Structural errors identify the source line. The original file text stays in the review backup.
-- **Comparison.** An order-preserving alignment uses timing and normalized text, with inferred shifts and two-part split/merge proposals. Cue order and exact source timings are retained. Check timing-only pairs before accepting them. Reworded splits and non-adjacent rearrangements can appear as separate rows.
-- **Review.** Source line numbers, inline word differences, per-cue timing, and advisory duration, reading-speed, line-length, and overlap checks. Browser media support depends on the codec. The preview shows plain caption text, while presentation data is available as evidence in the inspector and handoff.
-- **Follow-ups.** Marked requests stay open until a reviewer verifies resolution. Matching can follow a cue split or merge. A newly added or reworded cue with unique matching text near the original time can provide evidence for a missing line. Play around the request time when no cue is linked. A round can carry up to 1,500 open requests and 15,000 cue links. JSON backups retain the evidence when a CSV would exceed 32 MiB.
-- **Privacy.** Parsing, comparison, and playback occur in the tab. IndexedDB stores tracks and decisions locally. The production content policy blocks network connections from the app. Browser storage can be cleared or evicted. The GitHub Pages origin can be shared with other projects under the same account, so the loopback launch provides a separate storage origin.
-- **Scope.** Use the video and a human reviewer to verify accuracy, meaningful sounds, speaker labels, placement, and sync. Advisories are guides, and this release covers a subset of the caption formats.
+```sh
+npm test
+npm run build
+npx playwright install chromium
+npm run test:e2e
+```
 
-## Open source
+The TypeScript tests cover parsing, alignment, review state and exports. Playwright exercises the review workflow in a browser, including backup recovery, media playback, keyboard navigation and accessibility checks.
 
-MIT application code. Vite and TypeScript build the static frontend. [jsdiff](https://github.com/kpdecker/jsdiff) provides the inline word diff under BSD-3-Clause. Inter and Space Grotesk ship as local fonts under OFL-1.1. The parser, alignment, review workflow, and storage are original to this project. [Third-party notices](public/third-party-notices.txt)
+## Project credits
 
-## Future directions
+[Abdul Bari Siddiqia](https://github.com/AbdulBa4i) adapted [Cueproof](https://github.com/ZephyrusZorro/cueproof) for this edition. Changes include the CaptionDesk interface branding, backup filenames, browser test labels and documentation. The original caption comparison and review engine remains under the [MIT license](LICENSE).
 
-- Support manual pairing and split/merge overrides for heavily reworked tracks.
-- Retain a longer review history with an explicit workspace size limit.
-- Run a pilot with a school or community media team to measure missed requests and review time.
-
-## Source
-
-Adapted from [Cueproof](https://github.com/ZephyrusZorro/cueproof) under the [MIT license](LICENSE).
+The frontend uses TypeScript, Vite and [jsdiff](https://github.com/kpdecker/jsdiff). See [third-party notices](public/third-party-notices.txt) for library and font licenses.
