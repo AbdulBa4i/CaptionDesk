@@ -3,7 +3,7 @@
   "version": "2.0.0",
   "private": true,
   "description": "Compare SRT and WebVTT revisions and export timecoded feedback.",
-  "maintainers": ["Abdul Bari Siddiqia (https://github.com/AbdulBa4i)"],
+  "maintainers": ["Abdul Bari Siddiqua (https://github.com/AbdulBa4i)"],
   "type": "module",
   "engines": {
     "node": ">=24"

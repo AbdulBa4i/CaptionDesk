@@ -54,6 +54,6 @@ The TypeScript tests cover parsing, alignment, review state and exports. Playwri
 
 ## Maintenance and licensing
 
-[Abdul Bari Siddiqia](https://github.com/AbdulBa4i) maintains this edition of CaptionDesk. See the [MIT license](LICENSE) for distribution terms.
+[Abdul Bari Siddiqua](https://github.com/AbdulBa4i) maintains this edition of CaptionDesk. See the [MIT license](LICENSE) for distribution terms.
 
 The frontend uses TypeScript, Vite and [jsdiff](https://github.com/kpdecker/jsdiff). See [third-party notices](public/third-party-notices.txt) for library and font licenses.
