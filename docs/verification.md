@@ -22,7 +22,7 @@ The controlled v2 benchmark on Windows and Node 24.20.0 used seven measured runs
 | Usability | Invalid file and backup messages preserve the active review. Dirty decisions stay in place until saved or discarded. Timecode search includes both tracks. |
 | Visual and accessibility | Inspected the start screen and review at desktop and mobile widths. Exercised keyboard entry, focus, and reflow at 320, 390, 768 and 1,440 px. Automated axe scans on start and review reported zero violations in the selected WCAG 2.0/2.1 A and AA rules. |
 | Performance and resilience | Benchmarked parsing and alignment at the 2,500-cue-per-track limit. Concurrent IndexedDB writes use a token checked inside the write transaction. Malformed UTF-8, markup and spreadsheet formula inputs have targeted tests. |
-| Competitive fit | Subtitle Edit remains the deeper editor. Cueproof's review queue, persistent decisions and local playback work with SRT/WebVTT files exported from other tools. The user can hand back a timecoded record while the editor keeps using their existing tool. |
+| Competitive fit | Subtitle Edit remains the deeper editor. CaptionDesk's review queue, persistent decisions and local playback work with SRT/WebVTT files exported from other tools. The user can hand back a timecoded record while the editor keeps using their existing tool. |
 
 ## Commands
 
@@ -36,8 +36,8 @@ npm run benchmark
 npm audit --audit-level=moderate
 ```
 
-On Windows with Edge installed, set `$env:CUEPROOF_BROWSER_CHANNEL='msedge'` before the browser command to use Edge.
+On Windows with Edge installed, set `$env:CAPTIONDESK_BROWSER_CHANNEL='msedge'` before the browser command to use Edge.
 
 ## Scope of evidence
 
-The test corpus is synthetic. No field pilot, formal accessibility conformance audit, or comprehensive browser and codec matrix was performed. The parser and readability checks cover the documented Cueproof subset. A human reviewer must still check accuracy, synchronization, speaker labels and meaningful sounds.
+The test corpus is synthetic. No field pilot, formal accessibility conformance audit, or comprehensive browser and codec matrix was performed. The parser and readability checks cover the documented CaptionDesk subset. A human reviewer must still check accuracy, synchronization, speaker labels and meaningful sounds.

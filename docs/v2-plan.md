@@ -1,8 +1,8 @@
-# Cueproof 2.0 · Verify the next revision
+# CaptionDesk 2.0 · Verify the next revision
 
 A local review loop for teams publishing captions for people who are deaf or hard of hearing, including schools, public agencies, and community media. A meaningful sound cue or speaker label can disappear between files. Keep the editor's request next to the newest evidence so a reviewer can check what actually happened.
 
-[W3C caption review checks](https://www.w3.org/WAI/test-evaluate/easy-checks/captions/) cover sync, speaker identity, and important sounds. [OOONA Review Pro](https://ooona.atlassian.net/wiki/spaces/OHC/pages/341835781) documents playback, QC reporting and shared review. [Subtitle Edit](https://subtitleedit.github.io/subtitleedit/features/main-window.html) supports mature editing and comparison. Cueproof keeps the workflow small and local using the SRT or WebVTT files those editing tools already produce.
+[W3C caption review checks](https://www.w3.org/WAI/test-evaluate/easy-checks/captions/) cover sync, speaker identity, and important sounds. [OOONA Review Pro](https://ooona.atlassian.net/wiki/spaces/OHC/pages/341835781) documents playback, QC reporting and shared review. [Subtitle Edit](https://subtitleedit.github.io/subtitleedit/features/main-window.html) supports mature editing and comparison. CaptionDesk keeps the workflow small and local using the SRT or WebVTT files those editing tools already produce.
 
 ## User journey
 

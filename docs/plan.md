@@ -1,4 +1,4 @@
-# Cueproof implementation plan
+# CaptionDesk implementation plan
 
 **Goal** Give a reviewer a complete, private, timecoded caption revision workflow.
 

@@ -1,5 +1,7 @@
 # CaptionDesk
 
+[Open the live demo](https://abdulba4i.github.io/CaptionDesk/) · [Review workflow](docs/design.md)
+
 Compare two versions of an SRT or WebVTT subtitle track, check edits against the video, and send the editor timecoded feedback. When the next version arrives, CaptionDesk brings back unresolved requests so you can verify each fix.
 
 ![CaptionDesk highlights a change from eight to nine alongside a 240 ms timing shift](docs/screenshots/captiondesk.png)
@@ -50,8 +52,8 @@ npm run test:e2e
 
 The TypeScript tests cover parsing, alignment, review state and exports. Playwright exercises the review workflow in a browser, including backup recovery, media playback, keyboard navigation and accessibility checks.
 
-## Project credits
+## Maintenance and licensing
 
-[Abdul Bari Siddiqia](https://github.com/AbdulBa4i) adapted [Cueproof](https://github.com/ZephyrusZorro/cueproof) for this edition. Changes include the CaptionDesk interface branding, backup filenames, browser test labels and documentation. The original caption comparison and review engine remains under the [MIT license](LICENSE).
+[Abdul Bari Siddiqia](https://github.com/AbdulBa4i) maintains this edition of CaptionDesk. See the [MIT license](LICENSE) for distribution terms.
 
 The frontend uses TypeScript, Vite and [jsdiff](https://github.com/kpdecker/jsdiff). See [third-party notices](public/third-party-notices.txt) for library and font licenses.
