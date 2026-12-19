@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { parseTrack, readTrack, MAX_FILE_BYTES, formatTime } from '../src/track.ts'
+import { parseTrack, readTrack, MAX_FILE_BYTES, formatTime, rangeEnd } from '../src/track.ts'
 
 test('reads BOM, CRLF, source lines, multiline text and exact milliseconds', async () => {
   const file = new File(['\uFEFF3\r\n01:04:20,004 --> 01:04:22,321\r\n<v Al>Hi\r\nthere.\r\n'], 'cut.srt')
@@ -52,4 +52,13 @@ test('accepts a literal arrow in SubRip text and still diagnoses a missing cue s
   const source = '1\n00:00:01,000 --> 00:00:02,000\nChoose A --> B on the screen.'
   assert.equal(parseTrack({ name: 'diagram.srt', source }).cues[0].text, 'Choose A --> B on the screen.')
   assert.throws(() => parseTrack({ name: 'diagram.srt', source: source + '\n2\n00:00:03,000 --> 00:00:04,000\nNext cue.' }), /separator/)
+})
+
+test('an overlapping caption can end after the last cue in source order', () => {
+  const track = parseTrack({
+    name: 'overlap.vtt',
+    source: 'WEBVTT\n\n00:58.900 --> 01:02.001\n[Music]\n\n00:59.500 --> 01:00.000\nHello',
+  })
+  assert.equal(rangeEnd(track.cues), 62001)
+  assert.equal(formatTime(rangeEnd(track.cues)), '00:01:02.001')
 })
